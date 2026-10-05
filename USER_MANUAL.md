@@ -1,7 +1,7 @@
 # pCloud Sync – Benutzerhandbuch
 
 Dieses Handbuch beschreibt die Bedienung von pCloud Sync (pCloudSyncClient) aus Sicht der Anwenderin und des Anwenders
-(Stand 1.7.0). Die technischen Hintergründe stehen in der [Technischen Referenz](TECHNICAL_REFERENCE.md).
+(Stand 1.8.0). Die technischen Hintergründe stehen in der [Technischen Referenz](TECHNICAL_REFERENCE.md).
 
 ## Inhalt
 
@@ -264,6 +264,7 @@ Tray-Menü über *Ordner auswählen …* (siehe [14](#14-ordner-auswählen-selek
 |---|---|---|
 | Parallele Downloads | Gleichzeitige Downloads (Laden bei Bedarf, „Immer behalten“), je Konto | 6 |
 | Parallele Uploads | Gleichzeitige Uploads, je Konto | 3 |
+| Verbindungen je große Datei | Gleichzeitige Verbindungen beim Hochladen einer Datei ab 32 MB. Abgebrochene Uploads großer Dateien werden fortgesetzt (siehe [21](#21-bandbreite-und-parallelität)). | 4 |
 | Parallele Ordnerabfragen | Beim ordnerweisen Einlesen großer Konten. Wirkt sofort, auch auf ein laufendes Einlesen. | 8 |
 | Upload höchstens / Download höchstens (Mbit/s) | 0 = unbegrenzt. Gilt je Konto für alle Übertragungen gemeinsam und sofort. Die Download-Grenze gilt auch beim Öffnen von Dateien. | 0 |
 | Bei getakteter Verbindung pausieren | Automatische Pause bei Mobilfunk, Hotspot oder „getaktet“ in den Windows-Netzwerkeinstellungen (siehe [22](#22-automatische-pause)) | an |
@@ -732,6 +733,15 @@ Alle Werte gelten für alle Konten (Einstellungen → *Synchronisation*):
   Anschlussgeschwindigkeit, damit Videokonferenzen nicht leiden; bei mehreren Konten entsprechend teilen.
 - **Parallele Downloads/Uploads:** Wie viele Übertragungen je Konto gleichzeitig laufen. Eine Änderung startet die Engines
   neu.
+- **Verbindungen je große Datei** (Standard 4, 1–8): Dateien ab 32 MB lädt der Client mit mehreren Verbindungen
+  gleichzeitig hoch – jede überträgt den nächsten freien 8-MB-Block derselben Upload-Sitzung. Das umgeht die Bremse,
+  die pCloud einer einzelnen Verbindung auferlegt, und bringt bei großen Dateien oft ein Mehrfaches an Durchsatz. Die
+  Bandbreitengrenze gilt weiterhin für alle Verbindungen zusammen. Wirkt sofort für die nächste große Datei.
+- **Fortsetzen abgebrochener Uploads:** Bei Dateien ab 32 MB merkt sich der Client laufend, wie viel lückenlos in pCloud
+  angekommen ist. Bricht der Upload ab – Verbindung weg, Standby, Neustart, Pause, pCloud Sync beendet –, setzt der nächste
+  Versuch dort fort (Protokoll: „Upload wird fortgesetzt: … ab 61,2 von 153.600 MB“). Vor dem Abschluss vergleicht er
+  Größe und Prüfsumme der Sitzung mit der Datei; wurde die Datei inzwischen geändert, beginnt der Upload von vorn. Eine
+  Sitzung, die 7 Tage nicht fortgesetzt wurde oder deren Datei sich geändert hat, wird beim Start verworfen.
 - **Parallele Ordnerabfragen:** Nur beim ordnerweisen Einlesen großer Konten relevant. Höhere Werte (16–32) beschleunigen
   das Einlesen deutlich, belasten aber die pCloud-API. Wirkt sofort, auch während ein Einlesen läuft
   (Protokoll: „Ordnerabfragen: jetzt 28 parallel“).
