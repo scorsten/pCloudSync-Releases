@@ -7,6 +7,26 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 1.8.0 – 2026-10-05
+
+### Neu
+
+- **Große Dateien (ab 32 MB) werden fortsetzbar und mit mehreren Verbindungen hochgeladen.** Bis zu 4 Verbindungen
+  (Einstellungen → Synchronisation → *Verbindungen je große Datei*, 1–8) laden Blöcke derselben Upload-Sitzung gleichzeitig
+  hoch; der lückenlos übertragene Anfang wird laufend in der Zustandsdatei vermerkt. Bricht ein Upload ab (Verbindung,
+  Standby, Neustart, Pause, pCloud Sync beendet), setzt der nächste Versuch dort fort, statt bei 0 zu beginnen – bei
+  150-GB-Dateien der Unterschied zwischen Minuten und Stunden. Vor dem Abschluss bestätigt `upload_info` Größe und SHA-1
+  der Sitzung gegen die lokal berechnete Prüfsumme; passt sie nicht (Datei zwischenzeitlich geändert, Sitzung verworfen),
+  beginnt der Upload einmal von vorn. Sitzungen, deren Datei fehlt oder sich geändert hat, und solche, die älter als
+  7 Tage sind, werden beim Start verworfen (auch in pCloud). Nimmt pCloud einen Block hinter dem bisherigen Ende nicht
+  an, läuft der Client ab dann mit einer Verbindung weiter. Das Protokoll zeigt „Upload wird fortgesetzt: … ab 61,2 von
+  153.600 MB“. Gilt auch in der Basisversion.
+
+### Geändert
+
+- Die Blockhashes für den blockweisen Upload werden bei großen Dateien in einem eigenen sequentiellen Lesedurchlauf
+  berechnet (gemeinsam mit der SHA-1 der ganzen Datei), nicht mehr im Upload-Strom.
+
 ## 1.7.1 – 2026-10-01
 
 ### Behoben
