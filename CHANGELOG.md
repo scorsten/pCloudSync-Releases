@@ -7,6 +7,13 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 1.8.1 – 2026-11-09
+
+### Geändert
+
+- Tests der Explorer-Erweiterung übergeben die Interface-GUID an `Marshal.QueryInterface` als `in` statt `ref`
+  (Signatur seit .NET 10); der Build läuft wieder ohne Compiler-Warnungen (CS9191). Keine Änderung am Programm.
+
 ## 1.8.0 – 2026-10-05
 
 ### Neu
