@@ -7,6 +7,29 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 1.9.0 – 2026-12-05
+
+### Neu
+
+- **Papierkorb direkt in der App.** *Papierkorb …* im Tray-Menü zeigt den pCloud-Papierkorb des Kontos (Name,
+  ursprünglicher Ort, Suche) und holt gewählte Dateien und Ordner an ihren ursprünglichen Ort zurück (`trash_list`,
+  `trash_restore`). Im Kontextmenü eines Ordners: *pCloud ▸ Gelöschte Elemente wiederherstellen …* – nur was aus diesem
+  Ordner samt Unterordnern gelöscht wurde.
+- **Zeitpunkt wiederherstellen (Rewind) in der App.** Datum und Uhrzeit wählen, die *Vorschau* listet jeden Schritt mit
+  Häkchen: seither Gelöschtes kommt aus dem Papierkorb zurück, seither geänderte Dateien bekommen die damals aktuelle
+  Version (der jetzige Stand bleibt als Version erhalten). Für den ganzen pCloud-Ordner (Tray) oder einen Ordner
+  (Kontextmenü). pCloud bietet für Rewind keine öffentliche Schnittstelle; der Client setzt es aus Änderungsverlauf
+  (`diff after=…`), Papierkorb und Versionen zusammen. Nach dem Zeitpunkt neu angelegte Elemente bleiben, Verschiebungen
+  und Umbenennungen werden nicht rückgängig gemacht. Das Original-Rewind bleibt über *Rewind im Browser* erreichbar.
+
+### Geändert
+
+- **Klarere Meldung bei abgelehnter Anmeldung.** pCloud antwortet mit 2000 sowohl auf ein falsches Passwort als auch,
+  wie am 28.11.2026, auf ein nicht mehr akzeptiertes Anmeldeverfahren. Nach einer Ablehnung prüft der Client die
+  Zugangsdaten jetzt gegen (`userinfo`): Stimmen sie, meldet er „Die Zugangsdaten stimmen, pCloud lehnt aber das
+  Anmeldeverfahren dieses Programms ab …“ statt „Passwort falsch“; sonst nennt die Meldung den Fehlercode und den Weg
+  über my.pcloud.com.
+
 ## 1.8.3 – 2026-12-05
 
 ### Behoben
