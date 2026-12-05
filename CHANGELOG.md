@@ -7,6 +7,25 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 1.11.0 – 2026-12-05
+
+### Neu
+
+- **pCloud Crypto.** *Crypto entsperren …* im Tray-Menü je Konto (Vollversion): Mit der Crypto-Passphrase erscheint der
+  Ordner *Crypto Folder* im pCloud-Ordner wie jeder andere – lesen und schreiben. Namen und Inhalte werden auf diesem PC
+  ver- und entschlüsselt, pCloud sieht nur Verschlüsseltes; das Format ist dasselbe wie in den pCloud-Apps (portiert aus
+  dem quelloffenen pCloud-Konsolenclient, geprüft mit Testvektoren aus dessen Original-Code). Platzhalter laden
+  entschlüsselt und prüfen jeden 4-KB-Sektor; Neues geht verschlüsselt hoch (Name mit dem Ordnerschlüssel, Inhalt mit
+  eigenem Dateischlüssel, neue Ordner mit eigenem Schlüssel). Die Passphrase lässt sich im Windows-Anmeldeinformations-
+  speicher merken (an den Windows-Benutzer gebunden), dann entsperrt pCloud Sync Crypto bei jedem Start. *Crypto
+  sperren …* entfernt den Crypto-Ordner lokal; noch nicht hochgeladene Änderungen bleiben als Konfliktkopie, auf Wunsch
+  wird die gemerkte Passphrase vergessen. Gesperrt verhält sich alles wie bisher (Crypto wird nicht synchronisiert).
+  Grenzen: kein blockweiser Upload für Crypto-Dateien, keine Vorschaubilder aus pCloud; Verschieben zwischen Crypto und
+  normalen Ordnern lädt neu hoch (das Original wandert in den pCloud-Papierkorb). Eingerichtet wird Crypto weiterhin in
+  den pCloud-Apps.
+- Hinweise zu Drittkomponenten (BSD-Lizenz des pCloud-Konsolenclients) liegen als `THIRD_PARTY_NOTICES.txt` im
+  Programmordner.
+
 ## 1.10.0 – 2026-12-05
 
 ### Neu
