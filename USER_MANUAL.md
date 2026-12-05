@@ -158,8 +158,8 @@ Abschnitt**, dann die allgemeinen Einträge:
 | **Fortsetzen** / **Fortsetzen (sonst automatisch um 17:30)** / **Trotzdem fortsetzen** | Beendet die Pause; bei einer Pause auf Zeit steht dabei, wann es von selbst weitergeht. *Trotzdem fortsetzen* erscheint bei einer automatischen Pause (siehe [22](#22-automatische-pause)). |
 | **Jetzt vollständig abgleichen** | Liest den ganzen Ordnerbaum des Kontos aus pCloud neu und vergleicht ihn mit dem lokalen Stand. Bei großen Konten dauert das Minuten; im Normalbetrieb nicht nötig, weil der Änderungsstrom alles live liefert. |
 | **Ordner auswählen …** | Öffnet die [Ordnerauswahl](#14-ordner-auswählen-selektive-synchronisation) (nur bei laufender Verbindung). |
-| **Papierkorb (Browser)** | Öffnet den pCloud-Papierkorb dieses Kontos auf my.pcloud.com (gelöschte Dateien wiederherstellen, siehe [16](#16-löschen-papierkorb-und-die-rückfrage-bei-vielen-löschungen)). |
-| **Rewind – Zeitpunkt wiederherstellen (Browser)** | Öffnet pCloud Rewind: den Stand des Kontos zu einem früheren Zeitpunkt ansehen und wiederherstellen (Umfang je nach pCloud-Tarif). |
+| **Papierkorb …** | Zeigt den pCloud-Papierkorb dieses Kontos und holt gewählte Dateien und Ordner an ihren ursprünglichen Ort zurück (siehe [16](#16-löschen-papierkorb-und-die-rückfrage-bei-vielen-löschungen)). |
+| **Zeitpunkt wiederherstellen …** | Setzt den pCloud-Ordner (oder per Kontextmenü einen Ordner) auf den Stand zu einem früheren Zeitpunkt zurück – mit Vorschau (siehe [16](#16-löschen-papierkorb-und-die-rückfrage-bei-vielen-löschungen)). |
 | **Anmelden …** / **Neu anmelden …** | Anmeldung bzw. Zugang ersetzen (siehe [3.3](#32-neu-anmelden-zugang-ersetzen-ohne-zu-trennen)). |
 | **Konto trennen …** / **Konto entfernen …** | Trennt den PC von diesem Konto (siehe [24](#24-neu-anmelden-und-konto-trennen)). Ein nie angemeldetes Konto wird nur aus der Liste entfernt. |
 | **Konto hinzufügen …** | Legt ein weiteres Konto an und öffnet die Einstellungen (siehe [7](#7-mehrere-konten)). |
@@ -593,8 +593,15 @@ verwenden.
 
 - Was du lokal löschst, verschiebt der Client in pCloud in den **pCloud-Papierkorb** (dort 30 Tage wiederherstellbar) –
   nach einer Karenzzeit von 15 Sekunden. Machst du die Löschung in dieser Zeit rückgängig (Strg+Z, Papierkorb), passiert
-  in pCloud nichts. *Papierkorb (Browser)* im Tray-Menü öffnet den pCloud-Papierkorb direkt; *Rewind* stellt bei Bedarf
-  den Stand eines ganzen Zeitpunkts wieder her.
+  in pCloud nichts. *Papierkorb …* im Tray-Menü zeigt den pCloud-Papierkorb und holt Gewähltes an den ursprünglichen Ort
+  zurück; im Kontextmenü eines Ordners beschränkt *pCloud ▸ Gelöschte Elemente wiederherstellen …* die Liste auf diesen
+  Ordner samt Unterordnern.
+- **Zeitpunkt wiederherstellen** (Tray-Menü oder im selben Fenster): Datum und Uhrzeit wählen, *Vorschau* zeigt jeden
+  Schritt – seither Gelöschtes kommt aus dem Papierkorb zurück, seither geänderte Dateien bekommen die damals aktuelle
+  Version (der jetzige Stand bleibt als Version erhalten). Nach dem Zeitpunkt neu angelegte Elemente bleiben,
+  Verschiebungen und Umbenennungen werden nicht rückgängig gemacht. pCloud bietet für sein *Rewind* keine öffentliche
+  Schnittstelle; der Client setzt es aus Änderungsverlauf, Papierkorb und Versionen zusammen (rund 30 Tage zurück, mit
+  erweitertem Dateiverlauf länger). Das Original-Rewind bleibt über *Rewind im Browser* erreichbar.
 - Was in pCloud gelöscht wird, verschwindet lokal (Platzhalter werden entfernt; lokal geänderte, noch nicht hochgeladene
   Inhalte werden vorher als Konfliktkopie gesichert).
 - **Rückfrage bei vielen Löschungen:** Fehlen beim Abgleich mehr Elemente als die Schwelle (Standard 50, je Konto),
