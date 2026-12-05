@@ -7,6 +7,16 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 1.8.2 – 2026-12-05
+
+### Behoben
+
+- **Anmeldung schlug mit „E-Mail-Adresse oder Passwort ist falsch“ fehl, obwohl die Zugangsdaten stimmten.** pCloud lehnt
+  seit dem 28.11.2026 die Digest-Anmeldung (`getdigest`/`passworddigest`) ab und hat dabei auch die gespeicherten Tokens
+  ungültig gemacht. Der Client meldet sich jetzt mit `username`/`password` an (per HTTPS als POST-Formular, nie in der URL;
+  gespeichert wird weiterhin nur das Anmelde-Token). Zwei-Faktor-Anmeldung, EU/US-Erkennung und „Neu anmelden“ bleiben
+  unverändert.
+
 ## 1.8.1 – 2026-11-09
 
 ### Geändert
