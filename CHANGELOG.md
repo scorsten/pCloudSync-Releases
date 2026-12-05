@@ -7,6 +7,24 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 1.8.3 – 2026-12-05
+
+### Behoben
+
+- **Ein abgemeldetes Konto ließ sich so entfernen und neu hinzufügen, dass es in einem neuen Ordner „… (2)“ von vorn
+  begann.** Nachdem pCloud ein Anmelde-Token verworfen hatte, galt das Konto als „nie angemeldet“: „Konto entfernen“
+  löschte nur den Eintrag, Zustandsdatei und Windows-Registrierung des Ordners blieben verwaist. Ein neu hinzugefügtes
+  Konto bekam eine neue Kennung und den Ordner „… (2)“; beim Start meldete es die Registrierung des alten Ordners ab –
+  Windows entfernt dabei alle reinen Online-Dateien darin, bei großen Konten minutenlang, danach folgte die Rückfrage
+  „… Elemente fehlen lokal“. Jetzt:
+  - Ein abgemeldetes Konto mit eingerichtetem Ordner wird nicht mehr still entfernt. pCloud Sync bietet **Nur neu
+    anmelden** (Ordner und Zustand bleiben) oder **Konto trennen** (sauberes Trennen wie bei einem angemeldeten Konto) an.
+    Seine Ordner sind in den Einstellungen wie bei einem angemeldeten Konto schreibgeschützt.
+  - Ein neues Konto übernimmt die Kennung des ersten Kontos, wenn kein Profil sie nutzt – samt vorhandener Zustandsdatei
+    und deren Ordner. So geht es nach Entfernen und Neu-Hinzufügen beim eingerichteten Ordner ohne Neuaufbau weiter.
+  - Ist dasselbe pCloud-Konto noch an einem anderen, nicht leeren Ordner registriert, startet die Synchronisation nicht
+    und nennt diesen Ordner, statt ihn bei Windows abzumelden.
+
 ## 1.8.2 – 2026-12-05
 
 ### Behoben
