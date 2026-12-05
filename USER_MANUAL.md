@@ -161,6 +161,7 @@ Abschnitt**, dann die allgemeinen Einträge:
 | **Papierkorb …** | Zeigt den pCloud-Papierkorb dieses Kontos und holt gewählte Dateien und Ordner an ihren ursprünglichen Ort zurück (siehe [16](#16-löschen-papierkorb-und-die-rückfrage-bei-vielen-löschungen)). |
 | **Zeitpunkt wiederherstellen …** | Setzt den pCloud-Ordner (oder per Kontextmenü einen Ordner) auf den Stand zu einem früheren Zeitpunkt zurück – mit Vorschau (siehe [16](#16-löschen-papierkorb-und-die-rückfrage-bei-vielen-löschungen)). |
 | **Sicherung …** | Weitere Ordner außerhalb des pCloud-Ordners einweg nach pCloud sichern (Vollversion): *Ordner hinzufügen …*, Ziel ist `/Backups/<Computername>/<Ordnername>`. Neue und geänderte Dateien gehen etwa eine Minute nach einer Änderung hoch (geänderte als neue Version), alle sechs Stunden prüft ein vollständiger Lauf alles. Lokal Gelöschtes bleibt in pCloud – außer *Lokal gelöschte Dateien auch in pCloud löschen* ist an (dann in den pCloud-Papierkorb). Nichts fließt von pCloud zurück; die Sicherung erscheint im pCloud-Ordner wie jeder andere Ordner (als Nur-online-Dateien). |
+| **Crypto entsperren …** / **Crypto sperren …** | pCloud Crypto (Vollversion): Mit der Crypto-Passphrase erscheint der Ordner *Crypto Folder* im pCloud-Ordner wie jeder andere Ordner – Namen und Inhalte werden auf diesem PC ver- und entschlüsselt, pCloud sieht nur Verschlüsseltes (dasselbe Format wie die pCloud-Apps). *Passphrase merken* legt sie im Windows-Anmeldeinformationsspeicher ab (an deinen Windows-Benutzer gebunden); dann entsperrt pCloud Sync Crypto bei jedem Start. Sperren entfernt den Crypto-Ordner lokal (noch nicht hochgeladene Änderungen bleiben als Konfliktkopie); auf Wunsch wird die gemerkte Passphrase vergessen. Verschieben zwischen Crypto und normalen Ordnern lädt neu hoch (das Original wandert in den Papierkorb). |
 | **Anmelden …** / **Neu anmelden …** | Anmeldung bzw. Zugang ersetzen (siehe [3.3](#32-neu-anmelden-zugang-ersetzen-ohne-zu-trennen)). |
 | **Konto trennen …** / **Konto entfernen …** | Trennt den PC von diesem Konto (siehe [24](#24-neu-anmelden-und-konto-trennen)). Ein nie angemeldetes Konto wird nur aus der Liste entfernt. |
 | **Konto hinzufügen …** | Legt ein weiteres Konto an und öffnet die Einstellungen (siehe [7](#7-mehrere-konten)). |
@@ -522,8 +523,8 @@ immer lokal, damit Desktop und Startmenü auch ohne laufenden Client funktionier
 Tray-Menü → Abschnitt des Kontos → *Ordner auswählen …* (nur bei laufender Verbindung). Der Dialog „Welche pCloud-Ordner
 sollen auf diesem PC erscheinen?“ zeigt den Ordnerbaum des pCloud-Ordners mit Kästchen; Unterordner werden beim
 Aufklappen aus pCloud gelesen. Ein abgewähltes Kästchen nimmt alle Unterordner mit. *Übernehmen* wendet die Auswahl an.
-pCloud-Crypto-Ordner (clientseitig verschlüsselt) stehen nicht zur Auswahl und werden nie synchronisiert – lokal wären
-Namen und Inhalte nur Chiffrat.
+Der pCloud-Crypto-Ordner steht nur zur Auswahl, solange Crypto entsperrt ist (siehe *Crypto entsperren …* im Tray-Menü);
+gesperrt wird er nicht synchronisiert.
 
 Was passiert:
 
