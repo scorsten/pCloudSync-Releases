@@ -7,6 +7,20 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 1.10.0 – 2026-12-05
+
+### Neu
+
+- **Sicherung weiterer Ordner.** *Sicherung …* im Tray-Menü je Konto (Vollversion): beliebige Ordner außerhalb des
+  pCloud-Ordners einweg nach `/Backups/<Computername>/<Ordnername>` sichern – etwa `C:\Tools`, Spielstände oder
+  Konfigurationsordner, die man nicht per KFM verschieben möchte. Neue und geänderte Dateien gehen etwa eine Minute nach
+  der letzten Änderung hoch (geänderte als neue Version, große Dateien wie gewohnt fortsetzbar mit mehreren
+  Verbindungen), alle sechs Stunden prüft ein vollständiger Lauf alles; *Jetzt sichern* startet sofort. Lokal Gelöschtes
+  bleibt in pCloud, auf Wunsch wandert es in den pCloud-Papierkorb. Nichts fließt zurück. Ausschlüsse wie im pCloud-Ordner;
+  Verknüpfungen und Nur-online-Dateien anderer Cloud-Dienste werden übersprungen. Nicht erlaubt sind der pCloud-Ordner
+  selbst, ganze Laufwerke, Windows- und Programmordner sowie verschachtelte Quellen. Der Stand liegt in einer eigenen
+  Zustandsdatei; fehlt sie, leitet der Client ihn aus der vorhandenen Sicherung in pCloud ab, statt alles neu hochzuladen.
+
 ## 1.9.0 – 2026-12-05
 
 ### Neu
