@@ -7,6 +7,14 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 1.11.1 – 2026-12-05
+
+### Behoben
+
+- **Crypto-Ordner erscheint sofort nach dem Entsperren.** Bisher las pCloud Sync nach dem Ent- oder Sperren den ganzen
+  Ordnerbaum neu ein – bei großen Konten dauerte es viele Minuten, bis *Crypto Folder* auftauchte. Jetzt wird nur der
+  Crypto-Ordner nachgezogen (bzw. beim Sperren lokal entfernt), der Entsperren-Dialog schließt sofort.
+
 ## 1.11.0 – 2026-12-05
 
 ### Neu
