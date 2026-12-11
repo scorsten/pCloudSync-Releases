@@ -161,7 +161,7 @@ Abschnitt**, dann die allgemeinen Einträge:
 | **Papierkorb …** | Zeigt den pCloud-Papierkorb dieses Kontos und holt gewählte Dateien und Ordner an ihren ursprünglichen Ort zurück (siehe [16](#16-löschen-papierkorb-und-die-rückfrage-bei-vielen-löschungen)). |
 | **Zeitpunkt wiederherstellen …** | Setzt den pCloud-Ordner (oder per Kontextmenü einen Ordner) auf den Stand zu einem früheren Zeitpunkt zurück – mit Vorschau (siehe [16](#16-löschen-papierkorb-und-die-rückfrage-bei-vielen-löschungen)). |
 | **Sicherung …** | Weitere Ordner außerhalb des pCloud-Ordners einweg nach pCloud sichern (Vollversion): *Ordner hinzufügen …*, Ziel ist `/Backups/<Computername>/<Ordnername>`. Neue und geänderte Dateien gehen etwa eine Minute nach einer Änderung hoch (geänderte als neue Version), alle sechs Stunden prüft ein vollständiger Lauf alles. Lokal Gelöschtes bleibt in pCloud – außer *Lokal gelöschte Dateien auch in pCloud löschen* ist an (dann in den pCloud-Papierkorb). Nichts fließt von pCloud zurück; die Sicherung erscheint im pCloud-Ordner wie jeder andere Ordner (als Nur-online-Dateien). |
-| **Crypto entsperren …** / **Crypto sperren …** | pCloud Crypto (Vollversion): Mit der Crypto-Passphrase erscheint der Ordner *Crypto Folder* im pCloud-Ordner wie jeder andere Ordner – Namen und Inhalte werden auf diesem PC ver- und entschlüsselt, pCloud sieht nur Verschlüsseltes (dasselbe Format wie die pCloud-Apps). *Passphrase merken* legt sie im Windows-Anmeldeinformationsspeicher ab (an deinen Windows-Benutzer gebunden); dann entsperrt pCloud Sync Crypto bei jedem Start. Sperren entfernt den Crypto-Ordner lokal (noch nicht hochgeladene Änderungen bleiben als Konfliktkopie); auf Wunsch wird die gemerkte Passphrase vergessen. Verschieben zwischen Crypto und normalen Ordnern lädt neu hoch (das Original wandert in den Papierkorb). |
+| **Crypto entsperren …** / **Crypto sperren …** | pCloud Crypto (Vollversion): Mit der Crypto-Passphrase erscheint der Ordner *Crypto Folder* im pCloud-Ordner wie jeder andere Ordner – Namen und Inhalte werden auf diesem PC ver- und entschlüsselt, pCloud sieht nur Verschlüsseltes (dasselbe Format wie die pCloud-Apps). *Passphrase merken* legt sie im Windows-Anmeldeinformationsspeicher ab (an deinen Windows-Benutzer gebunden); dann entsperrt pCloud Sync Crypto bei jedem Start. Sperren entfernt synchronisierte lokale Crypto-Kopien. Bei ausstehenden Änderungen oder gesperrten Dateien bleibt der Tresor geöffnet; auf Wunsch wird die gemerkte Passphrase vergessen. Verschieben zwischen Crypto und normalen Ordnern lädt neu hoch (das Original wandert in den Papierkorb). |
 | **Anmelden …** / **Neu anmelden …** | Anmeldung bzw. Zugang ersetzen (siehe [3.3](#32-neu-anmelden-zugang-ersetzen-ohne-zu-trennen)). |
 | **Konto trennen …** / **Konto entfernen …** | Trennt den PC von diesem Konto (siehe [24](#24-neu-anmelden-und-konto-trennen)). Ein nie angemeldetes Konto wird nur aus der Liste entfernt. |
 | **Konto hinzufügen …** | Legt ein weiteres Konto an und öffnet die Einstellungen (siehe [7](#7-mehrere-konten)). |
@@ -574,8 +574,7 @@ kann der Desktop auf einem PC in pCloud liegen und auf einem anderen lokal bleib
 **Ausgewählte nach pCloud verschieben.** Kästchen anhaken, Schaltfläche wählen. Vorher prüft der Client den Inhalt und
 warnt vor Outlook-Datendateien, virtuellen Festplatten, Entwicklerordnern (`node_modules`, `.git`, `.vs`) und sehr großen
 Dateien – solche Inhalte besser vorher woanders ablegen oder ausschließen. Dann werden die Inhalte nach
-`<Sync-Ordner>\<Name>` verschoben (auch laufwerksübergreifend) und der Ordner per `SHSetKnownFolderPath` umgeleitet. Schlägt
-ein Schritt fehl, wird alles zurückverschoben. Programme mit geöffneten Dateien vorher schließen.
+`<Sync-Ordner>\<Name>` verschoben (auch laufwerksübergreifend) und der Ordner per `SHSetKnownFolderPath` umgeleitet. Bei einer Unterbrechung zeigt der Dialog *Verschieben unterbrochen*. Erneutes Verschieben setzt den gespeicherten Auftrag fort. Mit *Ausgewählte zurücksetzen* lässt sich ein unterbrochener Umzug zurücknehmen. Wenn Quelle und Ziel inzwischen abweichende Inhalte haben, meldet der Client den Pfad und erhält beide Fassungen.
 
 **Markierten nur umleiten ….** Für Ordner, deren Inhalt **schon in pCloud liegt** (z. B. weil er auf einem anderen PC
 verschoben wurde): Ordner in der Liste anklicken (nicht das Kästchen), Schaltfläche wählen, Zielordner in pCloud
@@ -756,10 +755,9 @@ Alle Werte gelten für alle Konten (Einstellungen → *Synchronisation*):
   (Protokoll: „Ordnerabfragen: jetzt 28 parallel“).
 - **Geänderte große Dateien blockweise hochladen** (Standard: an, ab 8 MB): Liegt eine Datei bereits in pCloud und wird
   lokal geändert, überträgt der Client nur die Blöcke, die sich unterscheiden (Blockgröße 4 MB, bei sehr großen
-  Dateien mehr), und schreibt sie in die vorhandene Datei – als neue Revision, der Versionsverlauf bleibt. Die
+  Dateien mehr). Unveränderte Blöcke kopiert pCloud aus der bekannten Revision in eine neue Upload-Sitzung. Die
   Blockhashes des letzten Uploads merkt er sich; fehlen sie, fragt er die Prüfsummen je Block bei pCloud ab. Zum Schluss
-  prüft er die Prüfsumme der ganzen Datei gegen pCloud; weicht sie ab oder hat sich die Datei in pCloud inzwischen
-  geändert, lädt er sie vollständig hoch. Das Aktivitätsfenster zeigt „Änderung blockweise hochgeladen: … (2 von 120
+  prüft er Länge und Prüfsumme der Sitzung. Beim Speichern gibt er die erwartete Revision an. Bei einer zwischenzeitlichen Änderung kann pCloud beide Fassungen behalten. Das Aktivitätsfenster zeigt „Änderung blockweise hochgeladen: … (2 von 120
   Blöcken, 8 von 480 MB)“. Grenzen: Eingefügte oder entfernte Bytes verschieben alles dahinter – das wird dann neu
   übertragen; für Dateien, die ein Programm komplett neu schreibt (viele Office-Formate, komprimierte Dateien), bringt
   es nichts, kostet aber auch kaum etwas. Sinnvoll vor allem für Datenbanken, VM-Festplatten, Archive mit angehängten
@@ -815,12 +813,11 @@ Gibt es eine neuere Version, erscheint „pCloud Sync 1.0.5 ist verfügbar“ mi
   *Update auf 1.0.5 installieren …* verfügbar. Bei einer manuellen Prüfung erscheint der Hinweis beim nächsten Mal wieder.
 
 Stimmt die Prüfsumme nicht, wird das heruntergeladene Setup verworfen („Prüfsumme des Setups stimmt nicht“). Enthält ein
-Release keine Prüfsummen-Datei, installiert der Client ohne Prüfung und vermerkt das im Protokoll. Während eines
+Release keine Prüfsummen-Datei, bricht der Client die Aktualisierung ab. Während eines
 Trennens wird nicht aktualisiert. Wer lieber selbst installiert, lädt das Setup von der Releases-Seite (siehe
 [2](#2-installation-und-erststart)).
 
-Eine Code-Signatur der Programmdateien ist für die Aktualisierung aus dem Client heraus nicht erforderlich; der Download
-wird über die Prüfsumme abgesichert. Signiert sind die Builds nur, wenn in der CI ein Zertifikat hinterlegt ist.
+Bei einer signierten Installation prüft Windows die Authenticode-Signatur des Setups und der Client vergleicht den Herausgeber. Für unbeaufsichtigte Updates ist eine gültige Setup-Signatur erforderlich. Unsigned-Entwicklerversionen können ein per Prüfsumme bestätigtes unsigniertes Setup manuell installieren.
 
 ---
 
@@ -994,3 +991,5 @@ klappt). *Ausführliches Handbuch (Deutsch)* öffnet dieses Handbuch im Download
 Downloads und Neuigkeiten, zu den Lizenzbedingungen (`EULA.txt` im Programmordner) und zum Protokollordner.
 *Diagnoseangaben kopieren* legt Version, Windows-Version, Sprache, Lizenzart und Zahl der Konten in die Zwischenablage –
 für Support-Anfragen, ohne Zugangsdaten, Tokens oder E-Mail-Adressen.
+
+Im Aktivitätsfenster zeigt **Warteschlange** die ausstehenden lokalen Einträge und laufenden Uploads je Konto. Nach einem Übertragungsfehler wird der zuletzt bekannte Grund bis zum nächsten Versuch angezeigt. Nach einer Zeitpunktwiederherstellung lässt sich mit **Bericht speichern** eine JSON-Datei mit Zielzeit, betroffenen Pfaden und Ergebnis je Schritt exportieren.
