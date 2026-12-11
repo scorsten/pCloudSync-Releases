@@ -7,6 +7,22 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 1.12.0 – 2026-12-11
+
+### Neu
+
+- Firmen können das Verschieben bekannter Windows-Ordner (KFM) je pCloud-Konto und Ordner vorgeben, Updates in Ringen verteilen und den Sync-Status je Gerät und Benutzer auslesen. ADMX-Vorlagen für Gruppenrichtlinien und Intune sowie ein Ausleseskript stehen im Quellrepository unter `installer/Policies`.
+- Die Einstellungen haben eine Seitennavigation für Konten, Synchronisation und Allgemeines. Das Aktivitätsfenster zeigt ausstehende Dateien und Fehlergründe. Nach einer Zeitpunktwiederherstellung lässt sich das Ergebnis je Datei als JSON-Bericht speichern.
+
+### Behoben
+
+- Wenn Explorer ein Vorschaubild anfordert, während der Client es vorauslädt, teilen sich beide Anfragen denselben Cloud-Abruf.
+- Gleich große Dateien mit gleichem Zeitstempel werden bei einer Kollision anhand ihres Inhalts verglichen. Uploads berücksichtigen die erwartete Cloud-Revision. Bei blockweisen Uploads prüft der Client die vollständige Upload-Sitzung, bevor er sie veröffentlicht.
+- KFM speichert den Fortschritt eines Umzugs. Nach einer Unterbrechung kann der Benutzer den Vorgang fortsetzen oder zurücknehmen. Das Zurücksetzen bleibt nach Ablauf der Testphase verfügbar.
+- Die Sicherung erkennt kurz aufeinanderfolgende Änderungen, liest ein gewechseltes Sicherungsziel neu ein und erhält Cloud-Kopien, wenn ein lokaler Unterordner nicht lesbar ist.
+- Die Zeitpunktwiederherstellung berücksichtigt Dateien, die nach dem gewählten Zeitpunkt erst geändert und dann gelöscht wurden. Beim Sperren von Crypto prüft der Client die lokalen Kopien. Bei einer unvollständigen Kontotrennung bleiben die Informationen für einen erneuten Versuch erhalten.
+- Der Updater verlangt die SHA-256-Prüfsumme des Setups und prüft bei signierten Installationen den Herausgeber. Die SQLite-Bereinigung nutzt den vorhandenen Index für Blockhashes.
+
 ## 1.11.1 – 2026-12-05
 
 ### Behoben
