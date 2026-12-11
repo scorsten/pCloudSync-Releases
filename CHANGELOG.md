@@ -7,6 +7,13 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 1.13.0 – 2026-12-11
+
+- Bestehende OneDrive-Ordner lassen sich für den Wechsel zu pCloud vormerken. Nach Freigabe der Ordnersicherung durch OneDrive kopiert und prüft der Client die Inhalte. Administratoren können die Übernahme über eine Geräterichtlinie steuern.
+- Gruppenrichtlinien steuern die Übertragungsraten, zusätzliche Ausschlussmuster und die freie Speicherreserve beim Laden von Platzhaltern.
+- Administratoren können aus Inventar- oder Freigabeexporten einen durchsuchbaren HTML-Bericht für den Gerätebestand erzeugen. Das Setup liefert Vorlagen, Anleitung und Skripte im Unterordner Policies mit.
+- Die Zeitpunktwiederherstellung kann ausgewählte, nach dem Stichtag neu angelegte Elemente in den Papierkorb legen. Vorschau und Bestätigung zeigen die Auswahl. Ein Ordner wird erst entfernt, wenn er in der Cloud leer ist.
+
 ## 1.12.0 – 2026-12-11
 
 ### Neu
