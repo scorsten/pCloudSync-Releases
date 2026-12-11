@@ -482,6 +482,14 @@ Ordner frei, in dem die Datei liegt.
 die Einladung annimmst; danach erscheint der Ordner im Sync-Ordner – nur zum Lesen freigegebene Ordner mit Schreibschutz
 (siehe [8](#8-arbeiten-im-explorer)).
 
+### Office-Dokumente gemeinsam bearbeiten
+
+Word, Excel und PowerPoint können Dateien im pCloud-Ordner öffnen und speichern. Bearbeiten zwei Personen dieselbe Datei gleichzeitig, können Konfliktkopien entstehen (siehe Abschnitt 18). Eine gemeinsame Microsoft-365-Bearbeitungssitzung steht in diesem Client derzeit nicht zur Verfügung. Auch pCloud weist für freigegebene Ordner auf Konfliktkopien bei gleichzeitigen Änderungen hin. [pCloud-Hilfe zur Teamarbeit](https://help.pcloud.com/article/team-collaboration)
+
+Für die Browserintegration muss der Speicheranbieter einen von Microsoft zugelassenen WOPI-Dienst bereitstellen. Für gemeinsames Bearbeiten in den Office-Desktop-Apps braucht der Anbieter zusätzlich CSPP Plus und eine von Microsoft zugewiesene Dienstkennung. [Microsoft 365 im Browser](https://learn.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/online/overview) · [Desktop-Integration](https://learn.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/plus/sync-client/metadata)
+
+Wer die Anbindung für diesen Client klären möchte, kann pCloud unter **partnership@pcloud.com** fragen, ob pCloud die Integration für Drittclients freigibt. Für die technische Umsetzung werden die freigegebene Dokumentation, eine Testumgebung und die Angaben zum Anmeldeverfahren benötigt. Für die Desktop-Anbindung gehört dazu auch die Dienstkennung. [pCloud-Kontakt](https://www.pcloud.com/contact)
+
 ---
 
 ## 12. Versionen
@@ -557,6 +565,8 @@ gibt nur den Inhalt frei; *Ordner auswählen* blendet **pCloud-Ordner** auf dies
 
 ## 15. Known Folder Move – Desktop, Dokumente & Co.
 
+Für einen **Wechsel von OneDrive** den betreffenden Ordner im KFM-Dialog markieren und **Von OneDrive übernehmen …** wählen. Dann die Sicherung in OneDrive beenden, „Dateien in OneDrive behalten“ wählen und OneDrive verbunden lassen. Im pCloud-Dialog die Übernahme fortsetzen. Der Client kopiert die Daten, prüft die Kopien und stellt anschließend den lokalen Windows-Ordner um. Bestehende gleichnamige Ziele bleiben erhalten. Bei einem verwalteten Umstieg führt der Client den zweiten Schritt automatisch aus.
+
 Tray-Menü → *Bekannte Ordner nach pCloud verschieben (KFM) …*. Sind mehrere Konten verbunden, fragt der Client zuerst, in
 welches Konto die Ordner verschoben werden sollen. Die Liste zeigt Desktop, Dokumente, Bilder, Musik, Videos und
 Downloads mit Status, aktuellem Pfad und Ziel in pCloud. Jede Entscheidung gilt **je Ordner und nur für diesen PC** – so
@@ -568,7 +578,9 @@ kann der Desktop auf einem PC in pCloud liegen und auf einem anderen lokal bleib
 | Verschiebbar – lokal umgeleitet | Zeigt bereits auf einen anderen lokalen Ordner |
 | ✔ in pCloud | Bereits umgeleitet in den Sync-Ordner |
 | Nur Hinweis – Junction/Symlink | Der Ordner (oder ein Elternordner) ist eine Verknüpfung, z. B. zu Dropbox. Wird nicht angefasst. |
-| Nur Hinweis – anderer Sync-Ordner | Liegt in OneDrive, Dropbox o. Ä. Wird nicht angefasst. |
+| OneDrive-Ordnersicherung | OneDrive verwaltet diesen Ordner. **Von OneDrive übernehmen …** beginnt den geführten Umstieg. |
+| OneDrive-Übernahme vorgemerkt | Der Client kennt Quelle und Ziel und kann die Übernahme nach Beenden der OneDrive-Ordnersicherung fortsetzen. |
+| Nur Hinweis – anderer Sync-Ordner | Ein anderer Anbieter, etwa Dropbox, verwaltet diesen Ordner. |
 | Nur Hinweis – Netzwerkpfad | Ordnerumleitung per Gruppenrichtlinie. Wird nicht angefasst. |
 
 **Ausgewählte nach pCloud verschieben.** Kästchen anhaken, Schaltfläche wählen. Vorher prüft der Client den Inhalt und
@@ -599,7 +611,7 @@ verwenden.
   Ordner samt Unterordnern.
 - **Zeitpunkt wiederherstellen** (Tray-Menü oder im selben Fenster): Datum und Uhrzeit wählen, *Vorschau* zeigt jeden
   Schritt – seither Gelöschtes kommt aus dem Papierkorb zurück, seither geänderte Dateien bekommen die damals aktuelle
-  Version (der jetzige Stand bleibt als Version erhalten). Nach dem Zeitpunkt neu angelegte Elemente bleiben,
+  Version (der jetzige Stand bleibt als Version erhalten). Standardmäßig bleiben nach dem Zeitpunkt neu angelegte Elemente erhalten. Mit der Option **Nach dem Zeitpunkt neu angelegte Elemente in den Papierkorb verschieben** werden nachweisbar neue Elemente im synchronisierten Bereich zusätzlich in der Vorschau angeboten. Die Auswahl wird vor der Ausführung bestätigt. Zwischenzeitlich geänderte Dateien, verschobene Ziele und nicht leere Ordner werden gemeldet.
   Verschiebungen und Umbenennungen werden nicht rückgängig gemacht. pCloud bietet für sein *Rewind* keine öffentliche
   Schnittstelle; der Client setzt es aus Änderungsverlauf, Papierkorb und Versionen zusammen (rund 30 Tage zurück, mit
   erweitertem Dateiverlauf länger). Das Original-Rewind bleibt über *Rewind im Browser* erreichbar.
