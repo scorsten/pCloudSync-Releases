@@ -7,6 +7,12 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 1.14.0 – 2026-12-11
+
+- Die Zeitpunktwiederherstellung kann belegte frühere Namen und Ordner von Dateien und Verzeichnissen wiederherstellen. Die Vorschau zeigt Quelle und Ziel. Kollisionen und fehlende historische Angaben werden gemeldet.
+- Im Freigabedialog einer einzelnen Datei lassen sich Person und Berechtigung direkt wählen. pCloud Sync verschiebt die Datei nach Bestätigung in einen eigenen Ordner und prüft dessen Inhalt vor der Einladung. Die Berechtigung gilt für den gesamten Ordner.
+- Neue Gruppenrichtlinien geben den lokalen Sync-Stamm vor, sperren seine Auswahl und begrenzen Uploads prozentual anhand der gemessenen Übertragungsrate.
+
 ## 1.13.0 – 2026-12-11
 
 - Bestehende OneDrive-Ordner lassen sich für den Wechsel zu pCloud vormerken. Nach Freigabe der Ordnersicherung durch OneDrive kopiert und prüft der Client die Inhalte. Administratoren können die Übernahme über eine Geräterichtlinie steuern.
