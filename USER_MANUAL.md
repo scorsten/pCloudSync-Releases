@@ -463,11 +463,7 @@ Der Dialog zeigt, was du freigibst, und bietet je nach Typ bis zu vier Karten:
   E-Mail, Outlook, Teams, Nearby Sharing (an PCs in der Nähe) oder andere Apps, die Links empfangen. Ein schon
   erstellter Link wird wiederverwendet, solange du die Optionen nicht änderst.
 
-**Nur für bestimmte Personen** (bei Dateien): pCloud gibt nur Ordner an Personen frei; ein Link ist immer nur zum
-Ansehen und Herunterladen. *In eigenen Ordner verschieben und freigeben …* legt neben der Datei einen Ordner mit ihrem
-Namen an (z. B. `koeln` für `koeln.jpg`), verschiebt sie hinein – dieselbe Datei, Links und Versionen bleiben –, wartet,
-bis pCloud beides kennt, und öffnet den Freigeben-Dialog des Ordners. *Ordner „…“ freigeben …* gibt stattdessen den
-Ordner frei, in dem die Datei liegt.
+**Nur für bestimmte Personen.** Bei einer einzelnen Datei direkt die E-Mail-Adresse, Leserechte oder Schreibrechte und optional eine Nachricht eingeben. Nach deiner Bestätigung legt der Client einen neuen Ordner neben der Datei an, verschiebt dieselbe Datei hinein und lädt die Person zu diesem Ordner ein. Vor der Einladung prüft er den lokalen und den serverseitigen Inhalt. Dateien, die später in diesen Ordner kommen, sind für die eingeladene Person ebenfalls zugänglich. Falls der Versand der Einladung fehlschlägt, bleibt die verschobene Datei im neuen Ordner. Dort lässt sich die Einladung erneut senden. Der übergeordnete Ordner lässt sich weiterhin ausdrücklich über die eigene Schaltfläche freigeben. Direkte Personenberechtigungen auf einer einzelnen Datei bietet die öffentliche pCloud-API nicht.
 
 **Personen einladen** (nur Ordner)
 - E-Mail-Adresse, *Nur lesen* oder *Lesen und schreiben*, optionale Nachricht. pCloud sendet eine Einladung; die Person
@@ -612,7 +608,7 @@ verwenden.
 - **Zeitpunkt wiederherstellen** (Tray-Menü oder im selben Fenster): Datum und Uhrzeit wählen, *Vorschau* zeigt jeden
   Schritt – seither Gelöschtes kommt aus dem Papierkorb zurück, seither geänderte Dateien bekommen die damals aktuelle
   Version (der jetzige Stand bleibt als Version erhalten). Standardmäßig bleiben nach dem Zeitpunkt neu angelegte Elemente erhalten. Mit der Option **Nach dem Zeitpunkt neu angelegte Elemente in den Papierkorb verschieben** werden nachweisbar neue Elemente im synchronisierten Bereich zusätzlich in der Vorschau angeboten. Die Auswahl wird vor der Ausführung bestätigt. Zwischenzeitlich geänderte Dateien, verschobene Ziele und nicht leere Ordner werden gemeldet.
-  Verschiebungen und Umbenennungen werden nicht rückgängig gemacht. pCloud bietet für sein *Rewind* keine öffentliche
+  Mit **Frühere Dateinamen und Ordner wiederherstellen** durchsucht der Client zusätzlich den verfügbaren Änderungsverlauf. Die Vorschau zeigt belegte frühere Namen und Orte sowie die aktuelle Position. Das funktioniert auch bei einzeln zurückholbaren Papierkorbeinträgen mit nachweisbarem früherem Ziel. Bei lückenhafter Historie wird kein Ziel geraten. Ein gewählter Teilbaum begrenzt Quelle und Ziel. Bereits belegte Ziele, ausstehende lokale Änderungen und unauflösbare Namenszyklen meldet der Client. Bei als Ganzes zurückgeholten Ordnern kann eine weitere Vorschau die enthaltenen Dateien prüfen, soweit deren ursprüngliche pCloud-IDs und Ereignisse noch vorhanden sind. Während der Ausführung die betroffenen Ordner auf allen Geräten ruhen lassen. Bei einer gleichzeitigen Neuanlage am Ziel kann pCloud beim Umbenennen einer Datei deren Versionsverläufe zusammenführen und der Client meldet dies. pCloud bietet für sein *Rewind* keine öffentliche
   Schnittstelle; der Client setzt es aus Änderungsverlauf, Papierkorb und Versionen zusammen (rund 30 Tage zurück, mit
   erweitertem Dateiverlauf länger). Das Original-Rewind bleibt über *Rewind im Browser* erreichbar.
 - Was in pCloud gelöscht wird, verschwindet lokal (Platzhalter werden entfernt; lokal geänderte, noch nicht hochgeladene
