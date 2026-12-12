@@ -7,6 +7,10 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 1.15.0 - 2026-12-12
+
+Der Client gleicht Ordner einzeln ab und schreibt nur geänderte SQLite-Zeilen. Das reduziert RAM-Bedarf und Schreibzugriffe bei großen Beständen.
+
 ## 1.14.0 – 2026-12-11
 
 - Die Zeitpunktwiederherstellung kann belegte frühere Namen und Ordner von Dateien und Verzeichnissen wiederherstellen. Die Vorschau zeigt Quelle und Ziel. Kollisionen und fehlende historische Angaben werden gemeldet.
