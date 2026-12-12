@@ -80,12 +80,9 @@ Explorer. Ein Prozess bedient alle Konten.
    liegt eine `SHA256SUMS.txt` zum Prüfen des Downloads). Es installiert nur für den angemeldeten Benutzer nach
    `%LOCALAPPDATA%\Programs\pCloudSync` und braucht keine Administratorrechte.
    - Optional: *pCloud Sync mit Windows starten* (Autostart).
-   - Für das Windows-11-Kontextmenü fragt das Setup **einmalig** per UAC, ob das Signaturzertifikat des Shell-Pakets
-     unter *Vertrauenswürdige Personen* eingetragen werden darf. Ohne Zustimmung gibt es nur das klassische Kontextmenü
-     (Umschalt + Rechtsklick bzw. *Weitere Optionen anzeigen*); die Vorschaubilder für Online-Dateien (Abschnitt
-     [10](#10-vorschaubilder-für-nur-online-dateien)) hängen nicht davon ab.
-   - Sind Setup und Programmdateien nicht signiert (kein Zertifikat in der CI hinterlegt), warnt SmartScreen beim
-     ersten Start des Setups: *Weitere Informationen* → *Trotzdem ausführen*.
+   - Ab Version 2.0 zeigt Windows den verifizierten Herausgeber unter *Eigenschaften → Digitale Signaturen* des
+     heruntergeladenen Setups. Windows vertraut dem signierten Explorer-Paket über die öffentliche Zertifikatskette.
+     Bei älteren Versionen kann das Setup für das Kontextmenü einmalig um Zustimmung zum Import des Paketzertifikats bitten.
 2. Beim ersten Start öffnen sich die **Einstellungen** mit dem Bereich *Konten*; das erste Konto ist bereits angelegt:
    - Lokalen Ordner und pCloud-Ordner prüfen. Beides lässt sich später nur nach *Konto trennen* ändern.
    - *Speichern und anmelden* – der Anmeldedialog fragt nach E-Mail und Passwort (siehe [Anmeldung](#3-anmeldung)).
