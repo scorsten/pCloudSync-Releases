@@ -7,6 +7,12 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 2.0.1 – 2026-12-12
+
+Beim Wechsel des Herausgebers und bei bestehenden Sync-Ordnern behalten Setup und Startreparatur das registrierte Explorer-Paket bei. So bleiben die Online-Platzhalter beim Update erhalten. Client und Explorer-DLL werden aktualisiert. Neuinstallationen erhalten das öffentlich signierte Explorer-Paket.
+
+Wer nach 2.0.0 bereits „Lokal wiederherstellen“ gewählt hat, sollte diesen Abgleich vor dem nächsten Update abschließen lassen.
+
 ## 2.0.0 – 2026-12-12
 
 Windows kann den Herausgeber des Installers, des Clients und des Explorer-Pakets über Azure Artifact Signing prüfen.
