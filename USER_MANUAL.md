@@ -101,7 +101,7 @@ gespeicherter Stand und Sync-Ordner bleiben unverändert (Protokoll: „Einstell
 
 **Updates allgemein:** pCloud Sync prüft täglich auf neue Versionen und installiert sie auf Wunsch selbst (siehe
 [23](#23-updates)). Wer ein Setup von Hand startet, wählt vorher im Tray-Menü **Beenden**. Das Setup ersetzt die Dateien;
-der lokale Zustand bleibt erhalten, der nächste Start gleicht nur lokal ab (rund 40 Sekunden bei 1,5 Mio. Elementen).
+der lokale Zustand bleibt erhalten, der nächste Start vergleicht den lokalen Bestand ordnerweise und speichert nur Änderungen.
 
 ---
 
