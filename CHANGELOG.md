@@ -7,6 +7,12 @@ Das Format lehnt sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/
 Der Abschnitt zur jeweils veröffentlichten Version wird von der CI als Beschreibung des GitHub Releases übernommen
 (Überschrift `## <Version>` bis zur nächsten `## `-Überschrift).
 
+## 2.0.0 – 2026-12-12
+
+Windows kann den Herausgeber des Installers, des Clients und des Explorer-Pakets über Azure Artifact Signing prüfen.
+Alle Signaturen erhalten einen Zeitstempel. Beim Upgrade entfällt der Import eines eigenen Zertifikats für das Windows-11-Kontextmenü.
+Die Update-Prüfsumme bezieht sich auf den fertig signierten Installer.
+
 ## 1.15.0 - 2026-12-12
 
 Der Client gleicht Ordner einzeln ab und schreibt nur geänderte SQLite-Zeilen. Das reduziert RAM-Bedarf und Schreibzugriffe bei großen Beständen.
